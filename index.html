@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Centro de Fisioterapia Pilar Sausor · Hortaleza, Madrid</title>
+<meta name="description" content="Fisioterapia personalizada en Hortaleza, Madrid. Pilar Sausor Carmona, fisioterapeuta colegiada. Sin listas de espera." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<style>
+  /* ---------- RESET & BASE ---------- */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    font-weight: 400;
+    color: #0F172A;
+    background: #FFFFFF;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  ul { list-style: none; }
+
+  h1, h2, h3 {
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  }
+
+  :root {
+    --primary: #0EA5E9;
+    --deep: #0284C7;
+    --light: #E0F2FE;
+    --dark: #0F172A;
+    --muted: #64748B;
+    --slate-50:  #F8FAFC;
+    --slate-100: #F1F5F9;
+    --slate-200: #E2E8F0;
+    --slate-300: #CBD5E1;
+    --slate-400: #94A3B8;
+    --slate-500: #64748B;
+    --slate-700: #334155;
+    --slate-800: #1E293B;
+    --bg-soft: #F8FAFC;
+
+    /* Shadow system */
+    --shadow-xs:  0 1px 3px rgba(15,23,42,.06), 0 1px 2px rgba(15,23,42,.04);
+    --shadow-sm:  0 2px 8px rgba(15,23,42,.07), 0 1px 3px rgba(15,23,42,.04);
+    --shadow-md:  0 4px 16px rgba(15,23,42,.09), 0 2px 6px rgba(15,23,42,.05);
+    --shadow-lg:  0 12px 36px rgba(15,23,42,.11), 0 4px 12px rgba(15,23,42,.06);
+    --shadow-xl:  0 20px 56px rgba(15,23,42,.14), 0 8px 20px rgba(15,23,42,.07);
+    --shadow-primary:       0 8px 24px rgba(14,165,233,.38);
+    --shadow-primary-hover: 0 14px 36px rgba(14,165,233,.48);
+
+    /* Border radius */
+    --radius-sm:   8px;
+    --radius-md:   12px;
+    --radius-lg:   16px;
+    --radius-xl:   24px;
+    --radius-full: 999px;
+
+    /* Section spacing */
+    --section-py:     110px;
+    --section-py-mob:  72px;
+  }
+
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  @media (min-width: 768px) {
+    .container { padding: 0 40px; }
+  }
+
+  .eyebrow {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--primary);
+    display: inline-block;
+    margin-bottom: 16px;
+  }
+
+  h2.section-title {
+    font-size: clamp(2.1rem, 4.2vw, 2.9rem);
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+  .section-sub {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 17px;
+    color: var(--muted);
+    margin-top: 16px;
+    line-height: 1.7;
+  }
+
+  section { position: relative; }
+
+  /* ---------- NAVBAR ---------- */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 0;
+    transition: background 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease, padding 0.3s ease;
+  }
+  .nav.scrolled {
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: saturate(180%) blur(16px);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    box-shadow: 0 1px 20px rgba(0,0,0,0.07);
+    padding: 12px 0;
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-logo {
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .brand-name {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+    color: var(--dark);
+    transition: color 0.3s ease;
+  }
+  .nav:not(.scrolled) .brand-name { color: #fff; }
+  .brand-img {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    display: none;
+    align-items: center;
+    gap: 32px;
+  }
+  .nav-links a {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--dark);
+    transition: color 0.2s ease;
+    position: relative;
+  }
+  .nav:not(.scrolled) .nav-links a { color: rgba(255,255,255,0.85); }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -6px;
+    height: 1px; width: 0;
+    background: var(--primary);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover::after { width: 100%; }
+  .nav:not(.scrolled) .nav-links a:hover { color: #fff; }
+
+  .cta-pill {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary);
+    color: #fff;
+    padding: 11px 20px;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.2s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    box-shadow: var(--shadow-primary);
+  }
+  .cta-pill:hover {
+    background: var(--deep);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-primary-hover);
+  }
+  .cta-pill svg { width: 16px; height: 16px; }
+
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px;
+    border-radius: 10px;
+  }
+  .hamburger span {
+    display: block;
+    width: 22px; height: 2px;
+    background: var(--dark);
+    transition: transform 0.25s ease, opacity 0.25s ease, background 0.25s ease;
+    border-radius: 2px;
+  }
+  .nav:not(.scrolled) .hamburger span { background: #fff; }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: #fff;
+    padding: 96px 24px 32px;
+    transform: translateY(-100%);
+    transition: transform 0.35s cubic-bezier(0.2,0.8,0.2,1);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+    z-index: 90;
+  }
+  .mobile-menu.open { transform: translateY(0); }
+  .mobile-menu a {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    display: block;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--slate-100);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--dark);
+  }
+  .mobile-menu .cta-pill {
+    margin-top: 20px;
+    width: 100%;
+    justify-content: center;
+    padding: 14px;
+    font-size: 15px;
+  }
+
+  @media (min-width: 900px) {
+    .nav-links { display: flex; }
+    .hamburger { display: none; }
+  }
+  @media (max-width: 899px) {
+    .nav .cta-pill.desktop-only { display: none; }
+  }
+
+  /* ---------- HERO ---------- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translate(-50%, 0); }
+    50%       { transform: translate(-50%, 10px); }
+  }
+
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: #fff;
+    overflow: hidden;
+    padding: 120px 0 80px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('fisio_hands_hero.jpg');
+    background-size: cover;
+    background-position: center right;
+    z-index: 0;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(105deg, rgba(15,23,42,0.92) 0%, rgba(15,23,42,0.75) 40%, rgba(15,23,42,0.35) 70%, rgba(15,23,42,0.15) 100%);
+    z-index: 1;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 580px;
+    width: 100%;
+  }
+  @media (min-width: 900px) {
+    .hero-content {
+      position: absolute;
+      left: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      max-width: 520px;
+      width: 45%;
+      padding-top: 100px;
+    }
+  }
+  @media (max-width: 899px) {
+    .hero-content { max-width: 100%; padding-left: 0; }
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    background: rgba(14,165,233,0.15);
+    border: 1px solid rgba(14,165,233,0.4);
+    color: #7DD3FC;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: var(--radius-full);
+    margin-bottom: 28px;
+    backdrop-filter: blur(8px);
+    animation: fadeUp 0.65s cubic-bezier(0.2,0.8,0.2,1) both;
+    animation-delay: 0.05s;
+  }
+  .hero h1 {
+    font-size: clamp(2.7rem, 6.5vw, 4.8rem);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    color: #fff;
+    animation: fadeUp 0.75s cubic-bezier(0.2,0.8,0.2,1) both;
+    animation-delay: 0.2s;
+  }
+  .hero h1 em {
+    font-style: italic;
+    background: linear-gradient(135deg, #7DD3FC, #38BDF8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-sub {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    color: rgba(255,255,255,0.78);
+    max-width: 500px;
+    margin-top: 24px;
+    line-height: 1.65;
+    animation: fadeUp 0.75s cubic-bezier(0.2,0.8,0.2,1) both;
+    animation-delay: 0.38s;
+  }
+  .hero-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 36px;
+    animation: fadeUp 0.7s cubic-bezier(0.2,0.8,0.2,1) both;
+    animation-delay: 0.52s;
+  }
+  .btn {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 28px;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.25s cubic-bezier(0.2,0.8,0.2,1);
+    white-space: nowrap;
+  }
+  .btn svg { width: 16px; height: 16px; }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: var(--shadow-primary);
+  }
+  .btn-primary:hover {
+    background: var(--deep);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-primary-hover);
+  }
+  .btn-ghost-light {
+    border: 1px solid rgba(255,255,255,0.55);
+    color: #fff;
+  }
+  .btn-ghost-light:hover {
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.9);
+    transform: translateY(-2px);
+  }
+  .btn-outline {
+    border: 1.5px solid var(--primary);
+    color: var(--primary);
+    background: transparent;
+  }
+  .btn-outline:hover {
+    background: var(--primary);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-primary);
+  }
+
+  .hero-trust {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 24px;
+    margin-top: 32px;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    animation: fadeUp 0.65s cubic-bezier(0.2,0.8,0.2,1) both;
+    animation-delay: 0.66s;
+  }
+  .hero-trust span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hero-trust .star { color: #FCD34D; }
+
+  .scroll-ind {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    color: rgba(255,255,255,0.4);
+    animation: bounce 2s infinite ease-in-out;
+  }
+
+  /* ---------- PROBLEM-SOLUTION BAR ---------- */
+  .ps-bar {
+    background: var(--dark);
+    padding: 72px 0;
+  }
+  .ps-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .ps-item {
+    text-align: center;
+    padding: 0 16px;
+    position: relative;
+  }
+  .ps-item + .ps-item {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 28px;
+  }
+  .ps-problem {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .ps-solution {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    color: var(--slate-400);
+    font-size: 13px;
+    margin-top: 8px;
+    line-height: 1.55;
+  }
+  @media (min-width: 768px) {
+    .ps-grid { grid-template-columns: 1fr 1fr 1fr; gap: 0; }
+    .ps-item {
+      text-align: left;
+      padding: 8px 40px 8px 28px;
+    }
+    .ps-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 44px;
+      background: linear-gradient(to bottom, var(--primary), rgba(14,165,233,0.12));
+      border-radius: 3px;
+    }
+    .ps-item + .ps-item {
+      border-top: none;
+      border-left: 1px solid rgba(255,255,255,0.08);
+      padding-top: 8px;
+    }
+    .ps-item + .ps-item::before {
+      left: 1px;
+    }
+  }
+
+  /* ---------- SOBRE PILAR ---------- */
+  .about {
+    padding: var(--section-py) 0;
+    background: #fff;
+  }
+  @media (max-width: 767px) { .about { padding: var(--section-py-mob) 0; } }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .about-grid { grid-template-columns: 45fr 55fr; gap: 68px; align-items: stretch; }
+  }
+  .about-img-wrap {
+    position: relative;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    background: var(--slate-100);
+  }
+  @media (min-width: 900px) {
+    .about-img-wrap { aspect-ratio: unset; height: 100%; min-height: 480px; }
+  }
+  .about-img-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(15,23,42,0.15), transparent 60%);
+    pointer-events: none;
+  }
+  .about-img-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .about-img-wrap:hover img { transform: scale(1.03); }
+  .about-badge {
+    position: absolute;
+    bottom: 20px; left: 20px;
+    background: #fff;
+    border-radius: var(--radius-lg);
+    padding: 14px 18px;
+    box-shadow: var(--shadow-xl);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .about-badge-stars {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--dark);
+  }
+  .about-badge-sub {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .about-content-card {
+    background: rgba(248,250,252,0.6);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(15,23,42,0.06);
+  }
+  @media (max-width: 767px) {
+    .about-content-card { padding: 24px; border-radius: 16px; }
+  }
+  .about .eyebrow {
+    border-left: 3px solid var(--primary);
+    padding-left: 14px;
+  }
+  .about h2 {
+    font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+  }
+  .about p {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-top: 24px;
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  .pill {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--light);
+    color: var(--deep);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: var(--radius-full);
+    letter-spacing: -0.005em;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .pill:hover { background: #BAE6FD; transform: translateY(-1px); }
+  .about-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .about-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 14px 24px;
+    border-radius: var(--radius-full);
+    text-decoration: none;
+    box-shadow: var(--shadow-primary);
+    transition: background 0.2s ease, transform 0.22s ease, box-shadow 0.22s ease;
+  }
+  .about-btn-primary:hover {
+    background: var(--deep);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-primary-hover);
+  }
+  .about-btn-primary svg { flex-shrink: 0; }
+  .about-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--dark);
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 14px 24px;
+    border-radius: var(--radius-full);
+    border: 1.5px solid var(--slate-200);
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.22s ease;
+  }
+  .about-btn-secondary:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-2px);
+  }
+
+  /* ---------- SERVICIOS ---------- */
+  .services {
+    padding: var(--section-py) 0;
+    background: var(--bg-soft);
+    overflow: hidden;
+  }
+  @media (max-width: 767px) { .services { padding: var(--section-py-mob) 0; } }
+  .services-head {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 52px;
+  }
+  .carousel-wrap {
+    position: relative;
+    padding: 0;
+  }
+  .carousel {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 10px 24px 36px;
+    margin: 0 -24px;
+    scroll-padding-left: 24px;
+  }
+  @media (min-width: 768px) {
+    .carousel { padding: 10px 40px 36px; margin: 0 -40px; scroll-padding-left: 40px; }
+  }
+  .carousel::-webkit-scrollbar { display: none; }
+  .carousel { scrollbar-width: none; }
+
+  .svc-card {
+    background: #fff;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(15,23,42,0.05);
+    scroll-snap-align: start;
+    flex-shrink: 0;
+    width: 85%;
+    transition: transform 0.35s cubic-bezier(0.2,0.8,0.2,1), box-shadow 0.35s ease, border-color 0.35s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  @media (min-width: 640px)  { .svc-card { width: calc(50% - 12px); } }
+  @media (min-width: 1024px) { .svc-card { width: calc(33.333% - 16px); } }
+  .svc-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow-xl);
+    border-color: transparent;
+  }
+  .svc-image {
+    position: relative;
+    height: 185px;
+    overflow: hidden;
+    background: var(--slate-100);
+  }
+  .svc-image img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s ease;
+  }
+  .svc-card:hover .svc-image img { transform: scale(1.07); }
+  .svc-category {
+    position: absolute;
+    top: 14px; left: 14px;
+    background: var(--primary);
+    color: #fff;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 5px 12px;
+    border-radius: var(--radius-full);
+    box-shadow: 0 4px 12px rgba(14,165,233,0.45);
+  }
+  .svc-content { padding: 22px 24px 20px; }
+  .svc-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+  .svc-prop {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-top: 10px;
+  }
+  .svc-expander {
+    border-top: 1px solid var(--slate-100);
+  }
+  .svc-exp-head {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dark);
+    transition: background 0.2s ease;
+    text-align: left;
+  }
+  .svc-exp-head:hover { background: var(--slate-50); }
+  .svc-exp-head .chev {
+    width: 16px; height: 16px;
+    transition: transform 0.25s ease, color 0.2s ease;
+    color: var(--slate-400);
+  }
+  .svc-exp-head.active .chev { transform: rotate(180deg); color: var(--primary); }
+  .svc-exp-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+  .svc-exp-body-inner {
+    padding: 0 24px 18px;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .exp-item {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    line-height: 1.6;
+  }
+  .exp-item .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--primary);
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+  .exp-item strong {
+    color: var(--dark);
+    font-weight: 600;
+    margin-right: 4px;
+  }
+
+  .svc-avail-head {
+    background: #F0F9FF;
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .svc-avail-head:hover { background: #E0F2FE; }
+  .svc-avail-head .chev { color: var(--primary); }
+  .svc-avail-body { background: #F8FCFF; }
+  .svc-avail-body-inner { padding: 10px 20px 20px; display: flex; flex-direction: column; gap: 8px; }
+  .svc-avail-body-inner .btn {
+    width: 100%;
+    justify-content: center;
+    background: transparent;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+    padding: 10px 18px;
+    font-size: 13.5px;
+    box-shadow: none;
+  }
+  .svc-avail-body-inner .btn:hover {
+    background: var(--primary);
+    color: #fff;
+    transform: none;
+    box-shadow: 0 6px 16px rgba(14,165,233,0.28);
+  }
+  .wa-link {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 10px 18px;
+    border: 1.5px solid #16A34A;
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: #16A34A;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.22s ease, color 0.22s ease;
+    text-decoration: none;
+  }
+  .wa-link:hover {
+    background: #16A34A;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  /* carousel controls */
+  .carousel-nav {
+    position: absolute;
+    top: 92px;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: var(--shadow-lg);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 5;
+    transition: transform 0.2s ease, opacity 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    color: var(--dark);
+  }
+  .carousel-nav:hover {
+    transform: scale(1.1);
+    color: var(--primary);
+    box-shadow: var(--shadow-xl);
+  }
+  .carousel-nav:disabled { opacity: 0.3; cursor: not-allowed; }
+  .carousel-nav.prev { left: -6px; }
+  .carousel-nav.next { right: -6px; }
+  @media (min-width: 768px) {
+    .carousel-nav.prev { left: -10px; }
+    .carousel-nav.next { right: -10px; }
+  }
+  @media (max-width: 640px) { .carousel-nav { display: none; } }
+
+  .dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .dot-btn {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--slate-300);
+    transition: all 0.3s cubic-bezier(0.2,0.8,0.2,1);
+    cursor: pointer;
+  }
+  .dot-btn.active {
+    background: var(--primary);
+    width: 24px;
+    border-radius: 4px;
+  }
+
+  /* ---------- CONDICIONES ---------- */
+  .cond {
+    padding: var(--section-py) 0;
+    background: var(--bg-soft);
+    text-align: center;
+  }
+  @media (max-width: 767px) { .cond { padding: var(--section-py-mob) 0; } }
+  .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 40px auto 0;
+    max-width: 920px;
+  }
+  .tag {
+    background: #fff;
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-full);
+    padding: 10px 20px;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 14px;
+    color: var(--dark);
+    box-shadow: var(--shadow-xs);
+    transition: all 0.25s cubic-bezier(0.2,0.8,0.2,1);
+    cursor: default;
+  }
+  .tag:nth-child(5n+1) { font-size: 12.5px; padding: 9px 17px; }
+  .tag:nth-child(5n+2) { font-size: 15px;   padding: 11px 22px; }
+  .tag:nth-child(5n+3) { font-size: 13px;   padding: 9px 18px; }
+  .tag:nth-child(5n+4) { font-size: 14.5px; padding: 10px 21px; }
+  .tag:nth-child(5n+5) { font-size: 13.5px; }
+  .tag:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: #F0F9FF;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(14,165,233,0.18);
+  }
+  .cond-cta { margin-top: 44px; }
+
+  /* ---------- RESEÑAS ---------- */
+  .reviews {
+    padding: var(--section-py) 0;
+    background: #fff;
+  }
+  @media (max-width: 767px) { .reviews { padding: var(--section-py-mob) 0; } }
+  .reviews-head {
+    text-align: center;
+    margin-bottom: 52px;
+  }
+  .stars-row {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .stars {
+    display: inline-flex;
+    gap: 2px;
+    color: #F59E0B;
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  @media (min-width: 700px)  { .reviews-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .reviews-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .review-card {
+    background: #fff;
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    transition: transform 0.3s cubic-bezier(0.2,0.8,0.2,1), box-shadow 0.3s ease, border-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .review-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border-color: transparent;
+  }
+  .review-card .stars { font-size: 14px; }
+  .review-quote {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-style: italic;
+    color: var(--dark);
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 18px 0 24px;
+    flex: 1;
+  }
+  .review-divider {
+    height: 1px;
+    background: var(--slate-100);
+    margin-bottom: 18px;
+  }
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--light);
+    color: var(--deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+  }
+  .review-name { font-family: 'DM Sans', system-ui, sans-serif; font-weight: 700; color: var(--dark); font-size: 14px; }
+  .review-meta { font-family: 'DM Sans', system-ui, sans-serif; color: var(--slate-400); font-size: 12px; margin-top: 2px; }
+
+  /* ---------- CONTACTO ---------- */
+  .horario {
+    padding: var(--section-py) 0;
+    background: #fff;
+  }
+  @media (max-width: 767px) { .horario { padding: var(--section-py-mob) 0; } }
+
+  .ct-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+  .ct-eyebrow-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .ct-eyebrow-line {
+    height: 1px;
+    width: 44px;
+    background: var(--primary);
+    opacity: 0.35;
+  }
+  .ct-eyebrow {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .ct-header h2 {
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: -0.025em;
+    margin-bottom: 12px;
+  }
+  .ct-header p {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.65;
+  }
+
+  .contacto-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    align-items: stretch;
+  }
+  @media (min-width: 900px) {
+    .contacto-grid { grid-template-columns: 55fr 45fr; gap: 60px; }
+  }
+
+  .ct-map {
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--slate-200);
+    min-height: 280px;
+    height: 100%;
+  }
+  @media (min-width: 900px) { .ct-map { min-height: 600px; } }
+  .ct-map iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 280px;
+    border: 0;
+    display: block;
+  }
+  @media (min-width: 900px) { .ct-map iframe { min-height: 600px; } }
+
+  .ct-panel {
+    display: flex;
+    flex-direction: column;
+    padding-top: 4px;
+  }
+  @media (max-width: 899px) { .ct-panel { padding-top: 40px; } }
+
+  .ct-info-row {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 22px;
+  }
+  .ct-info-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sm);
+    background: var(--light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .ct-info-icon svg { color: var(--primary); }
+  .ct-info-label {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: 0.03em;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+  }
+  .ct-info-text {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .schedule {
+    margin-top: 4px;
+    border: none;
+    background: none;
+    border-radius: 0;
+    overflow: visible;
+  }
+  .schedule-row {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    font-size: 12.5px;
+    border-bottom: 1px solid var(--slate-100);
+  }
+  .schedule-row:last-child { border-bottom: none; }
+  .schedule-row .day { color: var(--dark); font-weight: 600; }
+  .schedule-row .time { color: var(--muted); }
+  .schedule-row .closed { color: var(--slate-400); }
+  .schedule-row.today .day { color: var(--primary); font-weight: 700; }
+  .schedule-row.today .time { color: var(--primary); font-weight: 600; }
+
+  .ct-divider {
+    height: 1px;
+    background: var(--slate-100);
+    margin: 6px 0 24px;
+  }
+
+  .ct-form-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    border: 1px solid #E2E8F0;
+  }
+  .ct-form-head { margin-bottom: 20px; }
+  .ct-form-title {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+  .ct-form-sub {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .ct-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .ct-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .ct-field label {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--dark);
+  }
+  .ct-form input,
+  .ct-form select {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 14px;
+    color: var(--dark);
+    background: #fff;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 12px 16px;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    appearance: none;
+  }
+  .ct-form input::placeholder { color: var(--slate-400); }
+  .ct-form input:focus,
+  .ct-form select:focus {
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.1);
+  }
+  .ct-form-btn {
+    width: 100%;
+    background: #0EA5E9;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+    margin-top: 4px;
+  }
+  .ct-form-btn:hover {
+    background: var(--deep);
+    box-shadow: 0 6px 18px rgba(14,165,233,0.3);
+  }
+  .ct-privacy {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 12px;
+    color: var(--slate-400);
+    text-align: center;
+    margin-top: 12px;
+  }
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--deep) 100%);
+    padding: 120px 24px;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 18% 28%, rgba(255,255,255,0.18), transparent 40%),
+      radial-gradient(circle at 82% 72%, rgba(255,255,255,0.14), transparent 45%),
+      radial-gradient(circle at 50% 100%, rgba(15,23,42,0.12), transparent 50%);
+    pointer-events: none;
+  }
+  .final-cta > * { position: relative; z-index: 1; }
+  .final-cta h2 {
+    font-size: clamp(2rem, 4.5vw, 3.1rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .final-cta .sub {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    color: rgba(255,255,255,0.85);
+    font-size: 17px;
+    margin-top: 20px;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+  .final-cta .btn-white {
+    background: #fff;
+    color: var(--deep);
+    margin-top: 40px;
+    padding: 18px 40px;
+    font-size: 16px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.22);
+  }
+  .final-cta .btn-white:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 22px 52px rgba(0,0,0,0.28);
+  }
+  .final-cta .micro {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    color: rgba(255,255,255,0.65);
+    font-size: 13px;
+    margin-top: 20px;
+    letter-spacing: 0.01em;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    background: var(--dark);
+    padding: 64px 0 32px;
+    color: var(--slate-400);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  @media (min-width: 768px) {
+    .footer-grid { grid-template-columns: 1.2fr 1fr 1fr; gap: 48px; }
+  }
+  .footer-brand .brand-name { color: #fff; }
+  .footer-brand p {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+    margin-top: 14px;
+    max-width: 300px;
+    color: var(--slate-400);
+  }
+  .footer-socials {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .footer-socials a {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--slate-400);
+    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  }
+  .footer-socials a:hover { background: var(--primary); color: #fff; transform: translateY(-2px); }
+  .footer-col h4 {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 18px;
+    letter-spacing: -0.005em;
+  }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col a, .footer-col li {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 14px;
+    color: var(--slate-400);
+    line-height: 1.65;
+    transition: color 0.2s ease;
+  }
+  .footer-col a:hover { color: #fff; }
+  .footer-col .phone { color: var(--primary); font-weight: 600; }
+  .footer-col .phone:hover { color: #7DD3FC; }
+
+  .footer-bottom {
+    margin-top: 48px;
+    padding-top: 28px;
+    border-top: 1px solid #1E293B;
+    text-align: center;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 12px;
+    color: #475569;
+  }
+
+  /* utilities */
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0);
+    border: 0;
+  }
+
+  /* ========== SCROLL REVEAL ========== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.from-left  { transform: translateX(-40px); }
+  .reveal.from-right { transform: translateX(40px); }
+  .reveal.is-visible { opacity: 1 !important; transform: translate(0, 0) !important; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="nav" id="navbar">
+  <div class="container nav-inner">
+    <a href="#top" class="brand" aria-label="Centro de Fisioterapia Pilar Sausor">
+      <img src="Logo_Pilar_Sausor.webp" alt="Logo Clínica Fisioterapia Pilar Sausor" class="brand-img" />
+      <span class="brand-name">Clínica Fisioterapia Pilar Sausor</span>
+    </a>
+    <div class="nav-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#sobre">Sobre mí</a>
+      <a href="#resenas">Reseñas</a>
+      <a href="#contacto">Contacto</a>
+      <a href="tel:+34675605137" class="cta-pill desktop-only">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        675 60 51 37
+      </a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="brand" style="margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--slate-100);">
+      <img src="Logo_Pilar_Sausor.webp" alt="Logo Clínica Fisioterapia Pilar Sausor" class="brand-img" />
+      <span class="brand-name">Clínica Fisioterapia Pilar Sausor</span>
+    </div>
+    <a href="#servicios">Servicios</a>
+    <a href="#sobre">Sobre mí</a>
+    <a href="#resenas">Reseñas</a>
+    <a href="#contacto">Contacto</a>
+    <a href="tel:+34675605137" class="cta-pill">📞 Llamar · 675 60 51 37</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="hero-content">
+      <span class="hero-eyebrow">Hortaleza, Madrid · Fisioterapia especializada</span>
+      <h1>¿Tienes dolor<br/>y no sabes por<br/>dónde <em>empezar?</em></h1>
+      <p class="hero-sub">Pilar Sausor te ayuda a recuperarte con fisioterapia personalizada en Hortaleza. Sin listas de espera, sin protocolos genéricos. Tu cuerpo, tu tratamiento.</p>
+      <div class="hero-btns">
+        <a href="tel:+34675605137" class="btn btn-primary">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Pedir cita · 675 60 51 37
+        </a>
+        <a href="#servicios" class="btn btn-ghost-light">
+          Ver tratamientos
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
+      </div>
+      <div class="hero-trust">
+        <span><span class="star">★</span> 4.9/5 · 87 reseñas Google</span>
+        <span>✓ Atención personalizada</span>
+        <span>📍 Hortaleza, Madrid</span>
+      </div>
+    </div>
+  </div>
+  <a href="#ps-bar" class="scroll-ind" aria-label="Desplazar">
+    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </a>
+</section>
+
+<!-- ============ PROBLEM-SOLUTION BAR ============ -->
+<section class="ps-bar" id="ps-bar">
+  <div class="container">
+    <div class="ps-grid">
+      <div class="ps-item">
+        <div class="ps-problem">¿Llevas semanas con el mismo dolor?</div>
+        <div class="ps-solution">No es normal. Tiene solución.</div>
+      </div>
+      <div class="ps-item">
+        <div class="ps-problem">¿Has probado de todo sin resultados?</div>
+        <div class="ps-solution">Un diagnóstico correcto lo cambia todo.</div>
+      </div>
+      <div class="ps-item">
+        <div class="ps-problem">¿No sabes si el fisio puede ayudarte?</div>
+        <div class="ps-solution">Llámanos. Te orientamos sin compromiso.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOBRE PILAR ============ -->
+<section class="about" id="sobre">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <img src="imagen_pilar_sausor.png" alt="Pilar Sausor, fisioterapeuta colegiada en Hortaleza" loading="lazy"/>
+        <div class="about-badge">
+          <div>
+            <div class="about-badge-stars"><span style="color:#F59E0B;">★</span> 4.9 · 87 pacientes satisfechos</div>
+            <div class="about-badge-sub">Reseñas verificadas Google</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-content-card">
+        <span class="eyebrow">QUIÉN TE VA A TRATAR</span>
+        <h2>Tu recuperación merece atención personalizada.</h2>
+        <p>Soy Pilar Sausor, fisioterapeuta colegiada en Hortaleza. Trabajo de una forma muy concreta: te escucho, te evalúo y diseño un tratamiento solo para ti. Sin protocolos estándar. Sin prisas. Tu cuerpo necesita algo específico, y eso es lo que hacemos aquí.</p>
+        <p>Llevo años ayudando a pacientes con dolores crónicos, lesiones deportivas y problemas de suelo pélvico. Me especialicé en fisioterapia manual, osteopatía y rehabilitación neurológica porque quería ir más allá del alivio temporal — quería resolver el origen del problema.</p>
+        <div class="pills">
+          <span class="pill">Fisioterapeuta Colegiada</span>
+          <span class="pill">Suelo Pélvico</span>
+          <span class="pill">Fisioterapia Neurológica</span>
+          <span class="pill">Osteopatía</span>
+        </div>
+        <div class="about-btns">
+          <a href="tel:+34675605137" class="about-btn-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Llamar · 675 60 51 37
+          </a>
+          <a href="#servicios" class="about-btn-secondary">Ver tratamientos →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICIOS ============ -->
+<section class="services" id="servicios">
+  <div class="container services-head">
+    <span class="eyebrow">Nuestros tratamientos</span>
+    <h2 class="section-title">Todo lo que necesitas para recuperarte</h2>
+    <p class="section-sub">Cada tratamiento diseñado para tu problema específico. Sin soluciones genéricas.</p>
+  </div>
+  <div class="container carousel-wrap">
+    <button class="carousel-nav prev" id="carPrev" aria-label="Anterior">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button class="carousel-nav next" id="carNext" aria-label="Siguiente">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    <div class="carousel" id="carousel">
+      <!-- cards injected by JS -->
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<!-- ============ CONDICIONES ============ -->
+<section class="cond">
+  <div class="container">
+    <h2 class="section-title">¿Tienes alguna de estas dolencias?</h2>
+    <p class="section-sub">Probablemente podemos ayudarte.</p>
+    <div class="tag-cloud">
+      <span class="tag">Tendinitis</span>
+      <span class="tag">Contractura muscular</span>
+      <span class="tag">Lesiones deportivas</span>
+      <span class="tag">Cervicalgia</span>
+      <span class="tag">Esguinces</span>
+      <span class="tag">Puntos gatillo</span>
+      <span class="tag">Latigazo cervical</span>
+      <span class="tag">Vértigo cervical</span>
+      <span class="tag">Disfunción ATM</span>
+      <span class="tag">Dolor de espalda</span>
+      <span class="tag">Lumbalgia</span>
+      <span class="tag">Rehabilitación post-parto</span>
+      <span class="tag">Incontinencia urinaria</span>
+      <span class="tag">Escoliosis</span>
+      <span class="tag">Hernia discal</span>
+      <span class="tag">Dolor de rodilla</span>
+      <span class="tag">Ciática</span>
+    </div>
+    <a href="tel:+34675605137" class="btn btn-outline cond-cta">¿No ves tu dolencia? Llámanos → 675 60 51 37</a>
+  </div>
+</section>
+
+<!-- ============ RESEÑAS ============ -->
+<section class="reviews" id="resenas">
+  <div class="container">
+    <div class="reviews-head">
+      <h2 class="section-title">Historias reales de personas reales</h2>
+      <p style="margin-top:12px;font-size:16px;color:var(--muted);">Cada recuperación es única. Estas son algunas de las nuestras.</p>
+      <div class="stars-row">
+        <span class="stars">★★★★★</span>
+        <span>4.9 sobre 5 · 87 reseñas verificadas en Google</span>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <article class="review-card">
+        <span class="stars">★★★★★</span>
+        <p class="review-quote">"Llevaba meses con dolor cervical y mareos. Pilar identificó el problema en la primera sesión y en tres semanas era otra persona. Un trato excelente y muy profesional."</p>
+        <div class="review-divider"></div>
+        <div class="review-author">
+          <div class="avatar">MG</div>
+          <div>
+            <div class="review-name">M.G.</div>
+            <div class="review-meta">Paciente verificado · Google</div>
+          </div>
+        </div>
+      </article>
+      <article class="review-card">
+        <span class="stars">★★★★★</span>
+        <p class="review-quote">"Fui por una lesión de rodilla que me impedía hacer deporte. El tratamiento fue muy personalizado y la recuperación mucho más rápida de lo esperado. Totalmente recomendable."</p>
+        <div class="review-divider"></div>
+        <div class="review-author">
+          <div class="avatar">CR</div>
+          <div>
+            <div class="review-name">C.R.</div>
+            <div class="review-meta">Paciente verificado · Google</div>
+          </div>
+        </div>
+      </article>
+      <article class="review-card">
+        <span class="stars">★★★★★</span>
+        <p class="review-quote">"La rehabilitación de suelo pélvico con Pilar fue una experiencia muy positiva. Profesional, discreta y muy efectiva. Me alegro muchísimo de haberme decidido a ir."</p>
+        <div class="review-divider"></div>
+        <div class="review-author">
+          <div class="avatar">AL</div>
+          <div>
+            <div class="review-name">A.L.</div>
+            <div class="review-meta">Paciente verificado · Google</div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div style="text-align:center;margin-top:32px;">
+      <a href="https://www.google.com/search?q=Centro+de+Fisioterapia+Pilar+Sausor" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;color:var(--primary);font-weight:600;font-size:14px;text-decoration:none;">Ver todas las reseñas en Google →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="horario" id="contacto">
+  <div class="container">
+
+    <!-- Section header -->
+    <div class="ct-header">
+      <div class="ct-eyebrow-wrap">
+        <span class="ct-eyebrow-line"></span>
+        <span class="ct-eyebrow">DÓNDE ESTAMOS</span>
+        <span class="ct-eyebrow-line"></span>
+      </div>
+      <h2>Encuéntranos en Hortaleza</h2>
+      <p>Carr. de Canillas, 138 · Fácil acceso y bien comunicada con transporte público.</p>
+    </div>
+
+    <!-- Two-column grid -->
+    <div class="contacto-grid">
+
+      <!-- LEFT: map 55% -->
+      <div class="ct-map">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3035.826!2d-3.6518!3d40.4589!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xe27fd569f9a6e5e1!2sCarr.%20de%20Canillas%2C%20138%2C%20Hortaleza%2C%2028043%20Madrid!5e0!3m2!1ses!2ses!4v1650000000000!5m2!1ses!2ses"
+          loading="lazy"
+          title="Ubicación Centro de Fisioterapia Pilar Sausor"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+      <!-- RIGHT: info panel 45% -->
+      <div class="ct-panel">
+
+        <!-- Dirección -->
+        <div class="ct-info-row">
+          <div class="ct-info-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="ct-info-label">Dirección</div>
+            <div class="ct-info-text">Carr. de Canillas, 138 · Hortaleza · 28043 Madrid</div>
+          </div>
+        </div>
+
+        <!-- Horario -->
+        <div class="ct-info-row">
+          <div class="ct-info-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div style="flex:1;">
+            <div class="ct-info-label">Horario</div>
+            <div class="schedule" id="scheduleList">
+              <div class="schedule-row" data-days="1,3,5"><span class="day">Lun, Mié y Vie</span><span class="time">9:00 – 15:00</span></div>
+              <div class="schedule-row" data-days="2,4"><span class="day">Mar y Jue</span><span class="time">14:00 – 20:00</span></div>
+              <div class="schedule-row" data-days="0,6"><span class="day">Fin de semana</span><span class="time closed">Cerrado</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transporte -->
+        <div class="ct-info-row">
+          <div class="ct-info-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div>
+            <div class="ct-info-label">Transporte y aparcamiento</div>
+            <div class="ct-info-text">Metro Canillas L5 · Autobús 105 · Aparcamiento disponible en la zona</div>
+          </div>
+        </div>
+
+        <div class="ct-divider"></div>
+
+        <!-- Contact form card -->
+        <div class="ct-form-card">
+          <div class="ct-form-head">
+            <div class="ct-form-title">¿Prefieres que te llamemos?</div>
+            <div class="ct-form-sub">Déjanos tu teléfono y te contactamos en menos de 24h.</div>
+          </div>
+          <form class="ct-form" onsubmit="return false;">
+            <div class="ct-field">
+              <label for="ct-nombre">Nombre</label>
+              <input type="text" id="ct-nombre" name="nombre" placeholder="Tu nombre" autocomplete="name" required />
+            </div>
+            <div class="ct-field">
+              <label for="ct-tel">Teléfono</label>
+              <input type="tel" id="ct-tel" name="telefono" placeholder="6xx xxx xxx" autocomplete="tel" required />
+            </div>
+            <div class="ct-field">
+              <label for="ct-motivo">Motivo de consulta</label>
+              <select id="ct-motivo" name="motivo" required>
+                <option value="">Selecciona un tratamiento…</option>
+                <option>Fisioterapia Manual</option>
+                <option>Osteopatía</option>
+                <option>Suelo Pélvico</option>
+                <option>Fisioterapia Neurológica</option>
+                <option>Drenaje Linfático</option>
+                <option>Kinesiotaping</option>
+                <option>Pilates Terapéutico</option>
+                <option>Rehabilitación</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <button type="submit" class="ct-form-btn">Enviar solicitud</button>
+          </form>
+          <p class="ct-privacy">Al enviar aceptas nuestra política de privacidad</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final-cta">
+  <h2>¿Lista para empezar a sentirte mejor?</h2>
+  <p class="sub">Primera valoración sin compromiso. Llámanos hoy y cuéntanos qué te pasa.</p>
+  <a href="tel:+34675605137" class="btn btn-white">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Llamar a Pilar · 675 60 51 37
+  </a>
+  <p class="micro">Lunes a Viernes · Atención el mismo día · Sin lista de espera</p>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="Logo_Pilar_Sausor.webp" alt="Logo Clínica Fisioterapia Pilar Sausor" class="brand-img" />
+          <span class="brand-name" style="color:#fff;">Clínica Fisioterapia Pilar Sausor</span>
+        </div>
+        <p>Fisioterapia personalizada en Hortaleza, Madrid. Tu cuerpo, tu tratamiento.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Tratamientos</h4>
+        <ul id="footer-services"></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li>Carr. de Canillas, 138</li>
+          <li>Hortaleza · Madrid 28043</li>
+          <li><a href="tel:+34675605137" class="phone">675 60 51 37</a></li>
+          <li style="margin-top:12px;">L–V · 9h–20h (varía)</li>
+          <li>Sábado y Domingo: Cerrado</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Centro de Fisioterapia Pilar Sausor · Todos los derechos reservados
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =============== DATA =============== */
+const services = [
+  {
+    title: "Fisioterapia Manual",
+    category: "Manual",
+    prop: "Alivia contracturas, tendinitis y dolores musculares con técnicas manuales especializadas.",
+    img: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800",
+    qa: {
+      qe: "Tratamiento directo sobre músculos y articulaciones mediante manipulación manual.",
+      cf: "El fisioterapeuta evalúa, localiza el origen del dolor y aplica técnicas específicas en cada sesión.",
+      pm: "Si tienes dolor muscular, lesiones o llevas semanas sin mejorar con reposo."
+    }
+  },
+  {
+    title: "Osteopatía",
+    category: "Global",
+    prop: "Tratamiento global que va al origen del problema, no solo a los síntomas.",
+    img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800",
+    qa: {
+      qe: "Terapia manual que considera el cuerpo como un sistema interconectado.",
+      cf: "Mediante manipulaciones suaves se liberan tensiones estructurales que causan el dolor.",
+      pm: "Si tienes dolores recurrentes que vuelven siempre o que no tienen causa clara."
+    }
+  },
+  {
+    title: "Suelo Pélvico",
+    category: "Especializado",
+    prop: "Rehabilitación especializada para problemas post-parto, incontinencia y dolor pélvico.",
+    img: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800",
+    qa: {
+      qe: "Fisioterapia específica para la musculatura del suelo pélvico en hombres y mujeres.",
+      cf: "Evaluación interna y externa, seguida de un protocolo personalizado de ejercicios y técnicas.",
+      pm: "Si tienes pérdidas de orina, dolor pélvico, estás embarazada o has dado a luz recientemente."
+    }
+  },
+  {
+    title: "Fisioterapia Neurológica",
+    category: "Neurológico",
+    prop: "Recupera el movimiento y la autonomía tras una lesión neurológica.",
+    img: "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=800",
+    qa: {
+      qe: "Especialidad dedicada a pacientes con patología del sistema nervioso central o periférico.",
+      cf: "Trabajo progresivo de reeducación del movimiento, equilibrio y coordinación.",
+      pm: "Si has tenido un ictus, tienes esclerosis múltiple, Parkinson o lesión medular."
+    }
+  },
+  {
+    title: "Drenaje Linfático",
+    category: "Terapéutico",
+    prop: "Reduce la inflamación y acelera la recuperación con técnica manual suave.",
+    img: "https://images.unsplash.com/photo-1519824145371-296894a0daa9?w=800",
+    qa: {
+      qe: "Masaje terapéutico que estimula el sistema linfático para eliminar líquidos retenidos.",
+      cf: "Movimientos rítmicos y suaves que activan el flujo linfático hacia los ganglios.",
+      pm: "Si tienes edemas, cirugía reciente, celulitis o sensación de piernas pesadas."
+    }
+  },
+  {
+    title: "Kinesiotaping",
+    category: "Soporte",
+    prop: "Soporte muscular y articular sin limitar tu movimiento ni tu vida diaria.",
+    img: "https://images.unsplash.com/photo-1607962837359-5e7e89f86776?w=800",
+    qa: {
+      qe: "Vendaje neuromuscular elástico que se aplica sobre la piel para dar soporte.",
+      cf: "El tape activa los receptores de la piel mejorando la propiocepción y reduciendo el dolor.",
+      pm: "Si practicas deporte, tienes una lesión activa o necesitas soporte sin escayola."
+    }
+  },
+  {
+    title: "Pilates Terapéutico",
+    category: "Ejercicio",
+    prop: "Ejercicio supervisado por fisioterapeuta para fortalecer, corregir y prevenir recaídas.",
+    img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800",
+    qa: {
+      qe: "Pilates adaptado con objetivos terapéuticos, dirigido por un profesional sanitario.",
+      cf: "Sesiones individuales o en grupos muy reducidos con ejercicios específicos para tu caso.",
+      pm: "Si quieres reforzar tu recuperación, mejorar la postura o prevenir lesiones futuras."
+    }
+  },
+  {
+    title: "Rehabilitación",
+    category: "Recuperación",
+    prop: "Recuperación funcional completa tras cirugías, fracturas o lesiones graves.",
+    img: "https://images.unsplash.com/photo-1588286840104-8957b019727f?w=800",
+    qa: {
+      qe: "Plan de rehabilitación progresivo para recuperar fuerza, movilidad y función.",
+      cf: "Desde las primeras fases post-operatorias hasta la vuelta completa a la actividad normal.",
+      pm: "Si has tenido una operación, fractura o lesión grave y necesitas recuperar tu nivel previo."
+    }
+  }
+];
+
+/* =============== RENDER SERVICES =============== */
+const carousel = document.getElementById('carousel');
+services.forEach((s, i) => {
+  const card = document.createElement('article');
+  card.className = 'svc-card';
+  card.innerHTML = `
+    <div class="svc-image">
+      <img src="${s.img}" alt="${s.title}" loading="lazy"/>
+      <span class="svc-category">${s.category}</span>
+    </div>
+    <div class="svc-content">
+      <h3 class="svc-title">${s.title}</h3>
+      <p class="svc-prop">${s.prop}</p>
+    </div>
+    <div class="svc-expander">
+      <button class="svc-exp-head" data-exp="info" aria-expanded="false">
+        <span>Saber más</span>
+        <svg class="chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="svc-exp-body">
+        <div class="svc-exp-body-inner">
+          <div class="exp-item"><span class="dot"></span><span><strong>¿Qué es?</strong> ${s.qa.qe}</span></div>
+          <div class="exp-item"><span class="dot"></span><span><strong>¿Cómo funciona?</strong> ${s.qa.cf}</span></div>
+          <div class="exp-item"><span class="dot"></span><span><strong>¿Es para mí?</strong> ${s.qa.pm}</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="svc-expander">
+      <button class="svc-exp-head svc-avail-head" data-exp="avail" aria-expanded="false">
+        <span style="display:inline-flex;align-items:center;gap:8px;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Consultar disponibilidad
+        </span>
+        <svg class="chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="svc-exp-body svc-avail-body">
+        <div class="svc-avail-body-inner">
+          <a href="tel:+34675605137" class="btn btn-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Llamar · 675 60 51 37
+          </a>
+          <a href="https://wa.me/34675605137" target="_blank" rel="noopener" class="wa-link">O escríbenos por WhatsApp →</a>
+        </div>
+      </div>
+    </div>
+  `;
+  carousel.appendChild(card);
+});
+
+/* =============== FOOTER SERVICES LIST =============== */
+const footerServicesEl = document.getElementById('footer-services');
+services.forEach(s => {
+  const li = document.createElement('li');
+  li.innerHTML = `<a href="#servicios">${s.title}</a>`;
+  footerServicesEl.appendChild(li);
+});
+
+/* =============== EXPANDERS =============== */
+document.querySelectorAll('.svc-exp-head').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const body = btn.nextElementSibling;
+    const isOpen = btn.classList.contains('active');
+    const type = btn.dataset.exp;
+
+    // If opening an avail one, close all other avail ones globally
+    if (!isOpen && type === 'avail') {
+      document.querySelectorAll('.svc-avail-head.active').forEach(other => {
+        other.classList.remove('active');
+        other.setAttribute('aria-expanded', 'false');
+        other.nextElementSibling.style.maxHeight = '0px';
+      });
+    }
+
+    if (isOpen) {
+      btn.classList.remove('active');
+      btn.setAttribute('aria-expanded', 'false');
+      body.style.maxHeight = '0px';
+    } else {
+      btn.classList.add('active');
+      btn.setAttribute('aria-expanded', 'true');
+      body.style.maxHeight = body.scrollHeight + 'px';
+    }
+  });
+});
+
+/* =============== NAVBAR SCROLL =============== */
+const navbar = document.getElementById('navbar');
+const onScroll = () => {
+  if (window.scrollY > 50) navbar.classList.add('scrolled');
+  else navbar.classList.remove('scrolled');
+};
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+/* =============== HAMBURGER =============== */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+mobileMenu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  });
+});
+
+/* =============== CAROUSEL =============== */
+const prevBtn = document.getElementById('carPrev');
+const nextBtn = document.getElementById('carNext');
+const dotsEl = document.getElementById('dots');
+
+const getCardStep = () => {
+  const card = carousel.querySelector('.svc-card');
+  if (!card) return 300;
+  const style = getComputedStyle(carousel);
+  const gap = parseFloat(style.gap) || 24;
+  return card.getBoundingClientRect().width + gap;
+};
+
+const getVisibleCount = () => {
+  const w = window.innerWidth;
+  if (w >= 1024) return 3;
+  if (w >= 640) return 2;
+  return 1;
+};
+
+const buildDots = () => {
+  dotsEl.innerHTML = '';
+  const pages = Math.max(1, services.length - getVisibleCount() + 1);
+  for (let i = 0; i < pages; i++) {
+    const d = document.createElement('button');
+    d.className = 'dot-btn' + (i === 0 ? ' active' : '');
+    d.setAttribute('aria-label', 'Ir a grupo ' + (i + 1));
+    d.addEventListener('click', () => {
+      carousel.scrollTo({ left: getCardStep() * i, behavior: 'smooth' });
+    });
+    dotsEl.appendChild(d);
+  }
+};
+buildDots();
+
+prevBtn.addEventListener('click', () => {
+  carousel.scrollBy({ left: -getCardStep(), behavior: 'smooth' });
+});
+nextBtn.addEventListener('click', () => {
+  carousel.scrollBy({ left: getCardStep(), behavior: 'smooth' });
+});
+
+const updateCarouselState = () => {
+  const step = getCardStep();
+  const idx = Math.round(carousel.scrollLeft / step);
+  const dots = dotsEl.querySelectorAll('.dot-btn');
+  dots.forEach((d, i) => d.classList.toggle('active', i === Math.min(idx, dots.length - 1)));
+  const atStart = carousel.scrollLeft < 4;
+  const atEnd = carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 4;
+  prevBtn.disabled = atStart;
+  nextBtn.disabled = atEnd;
+};
+carousel.addEventListener('scroll', updateCarouselState, { passive: true });
+window.addEventListener('resize', () => { buildDots(); updateCarouselState(); });
+updateCarouselState();
+
+/* =============== TODAY IN SCHEDULE =============== */
+const today = new Date().getDay();
+document.querySelectorAll('.schedule-row[data-days]').forEach(row => {
+  if (row.dataset.days.split(',').map(Number).includes(today)) row.classList.add('today');
+});
+</script>
+
+<script>
+/* ========== SCROLL REVEAL ========== */
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  function mark(el, modifier, delay) {
+    el.classList.add('reveal');
+    if (modifier) el.classList.add(modifier);
+    if (delay)    el.style.transitionDelay = delay + 's';
+  }
+
+  // Staggered groups — [parentSelector, childSelector, delayStep]
+  [
+    ['.ps-grid',      '.ps-item',                        0.12],
+    ['.tag-cloud',    '.tag',                            0.04],
+    ['.reviews-grid', '.review-card',                    0.13],
+    ['.footer-grid',  '.footer-brand, .footer-col',      0.10],
+  ].forEach(function([pSel, cSel, step]) {
+    var p = document.querySelector(pSel);
+    if (!p) return;
+    p.querySelectorAll(cSel).forEach(function(el, i) {
+      mark(el, null, Math.min(i * step, 0.55));
+    });
+  });
+
+  // Final CTA children stagger
+  var cta = document.querySelector('.final-cta');
+  if (cta) Array.from(cta.children).forEach(function(el, i) { mark(el, null, i * 0.1); });
+
+  // Single fade-up
+  [
+    '.services-head .eyebrow',
+    '.services-head h2',
+    '.services-head .section-sub',
+    '.carousel-wrap',
+    '.cond h2.section-title',
+    '.cond .section-sub',
+    '.cond .btn-outline',
+    '.reviews-head',
+    '.ct-header',
+  ].forEach(function(sel) {
+    document.querySelectorAll(sel).forEach(function(el) { mark(el); });
+  });
+
+  // Slide from left / right
+  ['.about-img-wrap', '.ct-map'].forEach(function(sel) {
+    document.querySelectorAll(sel).forEach(function(el) { mark(el, 'from-left'); });
+  });
+  ['.about-content-card', '.ct-panel'].forEach(function(sel) {
+    document.querySelectorAll(sel).forEach(function(el) { mark(el, 'from-right'); });
+  });
+
+  // Observe all marked elements
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -48px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(function(el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
